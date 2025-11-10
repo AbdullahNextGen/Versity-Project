@@ -1,0 +1,411 @@
+/* --- Google Font Import: Poppins --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- Global Settings --- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f8fa;
+    color: #222222;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 35px 0;
+}
+.journey-section {
+    padding-top: 70px;
+    padding-bottom: 50px;
+}
+
+/* --- Modern Header (Card Style) --- */
+.main-header {
+    background: linear-gradient(135deg, #2757E0 0%, #1e41a3 100%);
+    padding: 40px;
+    text-align: center;
+    color: #ffffff;
+    margin: 40px auto 0;
+    width: 90%;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(39, 87, 224, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.header-logo {
+    width: 100px;
+    height: auto;
+    margin-bottom: 25px;
+}
+.main-header h1 {
+    font-size: 3.2rem;
+    color: #ffffff;
+    margin: 0;
+}
+.main-header h2 {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #ffffff;
+    opacity: 0.9;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+.main-header p {
+    font-size: 1.2rem;
+    color: #ffffff;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* --- Header Navigation Links --- */
+.header-nav {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+.header-nav li a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+.header-nav li a:hover {
+    opacity: 1;
+}
+
+/* --- Subtitle & Intro Text Styling --- */
+h2.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+h4 { font-size: 1.1rem; margin-bottom: 5px; }
+p { color: #555555; }
+.subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #555555;
+    margin-top: -10px;
+    margin-bottom: 40px;
+}
+.section-intro {
+    text-align: center;
+    font-size: 1rem;
+    color: #222222;
+    max-width: 600px;
+    margin: -20px auto 40px auto;
+}
+
+/* --- Simple Circle Timeline (No Line & Responsive) --- */
+.journey-timeline-simple {
+    display: flex; /* মোবাইল ভিউ এর জন্য */
+    justify-content: center;
+    flex-wrap: wrap; /* মোবাইল ভিউতে নিচে নিচে চলে আসবে */
+    gap: 25px; /* বৃত্তগুলোর মধ্যে গ্যাপ */
+    position: relative;
+    padding: 20px 0;
+    margin: 40px 0;
+}
+
+.timeline-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+    min-width: 90px; /* একটি ন্যূনতম প্রস্থ */
+}
+
+/* --- FIXED: Media Query for Desktop Grid --- */
+/* 992px এর বড় স্ক্রিনের জন্য Grid লেআউট */
+@media (min-width: 992px) {
+    .journey-timeline-simple {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr); /* ৮টি সমান কলাম */
+        gap: 10px; /* গ্রিডের জন্য গ্যাপ কমানো হলো */
+        align-items: start;
+        justify-items: center; /* প্রতিটি আইটেমকে কলামের মাঝখানে রাখে */
+    }
+    
+    .timeline-step {
+        min-width: auto; /* গ্রিডের জন্য ন্যূনতম প্রস্থের দরকার নেই */
+    }
+}
+
+.timeline-circle {
+    width: 80px; 
+    height: 80px;
+    border-radius: 50%;
+    background-color: #f7f8fa;
+    border: 4px solid #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.2rem; 
+    color: #555555;
+    transition: all 0.3s ease;
+}
+
+.timeline-label {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-align: center;
+    width: 100%; /* লেখাটি যেন কন্টেইনারের পুরো প্রস্থ নেয় */
+}
+
+/* --- Timeline Status Colors --- */
+.timeline-step.past .timeline-circle {
+    font-weight: 500;
+    border: none;
+    background-color: #eeeeee;
+    color: #363636; /* Lite Grey */
+}
+.timeline-step.past .timeline-label {
+    font-weight: 400;
+    color: #c0c0c0; /* Lite Grey */
+}
+
+.timeline-step.current .timeline-circle {
+    font-weight: 600;
+    border-color: #2757E0;
+    background-color: #2757E0; /* সলিড ব্লু */
+    color: #ffffff; /* সাদা লেখা */
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(195, 211, 253, 0.3);
+}
+.timeline-step.current .timeline-label {
+    font-weight: 600;
+    color: #2757E0;
+}
+
+.timeline-step.upcoming .timeline-circle {
+    font-weight: 500;
+    border: none;
+    background-color: #ffeaea; /* Soft Lite Red */
+    color: #c94a4a; /* Soft Red Text */
+}
+.timeline-step.upcoming .timeline-label {
+    color: #c94a4a; /* Soft Red Text */
+    font-weight: 400;
+}
+
+/* --- Faculty Section --- */
+.faculty-section {
+    background-color: transparent;
+}
+/* NEW: Using card-grid for layout */
+.faculty-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+/* NEW: Faculty card styled like student card */
+.faculty-card {
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.faculty-card:hover {
+    transform: translateY(-5px);
+}
+.faculty-card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #ffffff; /* Changed from 4px to match */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-color: #2757E0; /* NEW: Added blue border */
+}
+.faculty-card h4 {
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+.faculty-card p {
+    font-size: 0.9rem;
+    font-style: normal;
+    margin: 0;
+    font-weight: 400;
+    color: #555555;
+}
+/* NEW: Removed scaling and opacity */
+.past-teacher {
+    /* transform: scale(0.9); */
+    /* opacity: 0.7; */
+}
+.past-teacher img {
+    filter: grayscale(100%); /* Grayscale retained */
+    /* box-shadow: 0 2px 5px rgba(0,0,0,0.1); */
+}
+/* NEW: Removed scaling and z-index */
+.current-teacher {
+    /* transform: scale(1.15); */
+    /* opacity: 1; */
+    /* z-index: 10; */
+}
+.current-teacher img {
+    border-color: #2757E0;
+}
+.current-teacher h4 {
+    color: #2757E0;
+}
+.current-teacher p {
+    font-weight: 600;
+    color: #222222;
+}
+
+/* --- Student & Team Grid --- */
+.student-section, .team-section {
+    background-color: transparent;
+}
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+.student-card {
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.student-card:hover {
+    transform: translateY(-5px);
+}
+.student-card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.student-card h4 {
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+.student-card p {
+    font-size: 0.9rem;
+    margin: 0;
+}
+.team-card img {
+    border-color: #2757E0; /* Team card has blue border */
+}
+
+/* --- Gallery Section --- */
+/* FIXED: Removed duplicate block */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: auto;
+}
+  
+.gallery-item {
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+  
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+  
+.gallery-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+  
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+  
+@media (max-width: 768px) {
+    .gallery {
+      grid-template-columns: repeat(2, 1fr);
+      padding: 1rem;
+    }
+}
+  
+@media (max-width: 480px) {
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+}
+  
+/* --- Footer (Header Style) --- */
+footer {
+    background: linear-gradient(135deg, #2757E0 0%, #1e41a3 100%);
+    padding: 30px 40px;
+    text-align: center;
+    color: #ffffff;
+    margin: 40px auto 40px auto;
+    width: 90%;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(39, 87, 224, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-top: none;
+}
+footer p {
+    margin: 0;
+    color: #ffffff;
+    opacity: 0.9;
+    font-size: 0.9rem;
+}
+
+/* --- Back to Top Button --- */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #2757E0;
+    color: #ffffff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+    z-index: 999;
+}
+/* FIXED: Syntax error '-' */
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
