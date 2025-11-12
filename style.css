@@ -1,7 +1,5 @@
-/* --- Google Font Import: Poppins --- */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
-/* --- Global Settings --- */
 html {
     scroll-behavior: smooth;
 }
@@ -30,9 +28,8 @@ section {
     padding-bottom: 50px;
 }
 
-/* --- Modern Header (Card Style) --- */
 .main-header {
-    background: linear-gradient(135deg, #2757E0 0%, #1e41a3 100%);
+    background-color: #2A61FF;
     padding: 40px;
     text-align: center;
     color: #ffffff;
@@ -69,7 +66,6 @@ section {
     margin: 0;
 }
 
-/* --- Header Navigation Links --- */
 .header-nav {
     list-style: none;
     padding: 0;
@@ -91,7 +87,6 @@ section {
     opacity: 1;
 }
 
-/* --- Subtitle & Intro Text Styling --- */
 h2.section-title {
     text-align: center;
     font-size: 2.5rem;
@@ -116,12 +111,11 @@ p { color: #555555; }
     margin: -20px auto 40px auto;
 }
 
-/* --- Simple Circle Timeline (No Line & Responsive) --- */
 .journey-timeline-simple {
-    display: flex; /* মোবাইল ভিউ এর জন্য */
+    display: flex; 
     justify-content: center;
-    flex-wrap: wrap; /* মোবাইল ভিউতে নিচে নিচে চলে আসবে */
-    gap: 25px; /* বৃত্তগুলোর মধ্যে গ্যাপ */
+    flex-wrap: wrap; /
+    gap: 25px;
     position: relative;
     padding: 20px 0;
     margin: 40px 0;
@@ -133,22 +127,20 @@ p { color: #555555; }
     align-items: center;
     position: relative;
     z-index: 3;
-    min-width: 90px; /* একটি ন্যূনতম প্রস্থ */
+    min-width: 90px;
 }
 
-/* --- FIXED: Media Query for Desktop Grid --- */
-/* 992px এর বড় স্ক্রিনের জন্য Grid লেআউট */
 @media (min-width: 992px) {
     .journey-timeline-simple {
         display: grid;
-        grid-template-columns: repeat(8, 1fr); /* ৮টি সমান কলাম */
-        gap: 10px; /* গ্রিডের জন্য গ্যাপ কমানো হলো */
+        grid-template-columns: repeat(8, 1fr);
+        gap: 10px; 
         align-items: start;
-        justify-items: center; /* প্রতিটি আইটেমকে কলামের মাঝখানে রাখে */
+        justify-items: center;
     }
     
     .timeline-step {
-        min-width: auto; /* গ্রিডের জন্য ন্যূনতম প্রস্থের দরকার নেই */
+        min-width: auto; 
     }
 }
 
@@ -172,26 +164,25 @@ p { color: #555555; }
     font-size: 0.9rem;
     font-weight: 400;
     text-align: center;
-    width: 100%; /* লেখাটি যেন কন্টেইনারের পুরো প্রস্থ নেয় */
+    width: 100%; 
 }
 
-/* --- Timeline Status Colors --- */
 .timeline-step.past .timeline-circle {
     font-weight: 500;
     border: none;
     background-color: #eeeeee;
-    color: #363636; /* Lite Grey */
+    color: #363636; 
 }
 .timeline-step.past .timeline-label {
     font-weight: 400;
-    color: #c0c0c0; /* Lite Grey */
+    color: #c0c0c0; 
 }
 
 .timeline-step.current .timeline-circle {
     font-weight: 600;
     border-color: #2757E0;
-    background-color: #2757E0; /* সলিড ব্লু */
-    color: #ffffff; /* সাদা লেখা */
+    background-color: #2757E0; 
+    color: #ffffff; 
     transform: scale(1.1);
     box-shadow: 0 4px 10px rgba(195, 211, 253, 0.3);
 }
@@ -203,25 +194,24 @@ p { color: #555555; }
 .timeline-step.upcoming .timeline-circle {
     font-weight: 500;
     border: none;
-    background-color: #ffeaea; /* Soft Lite Red */
-    color: #c94a4a; /* Soft Red Text */
+    background-color: #ffeaea; 
+    color: #c94a4a; 
 }
 .timeline-step.upcoming .timeline-label {
-    color: #c94a4a; /* Soft Red Text */
+    color: #c94a4a; 
     font-weight: 400;
 }
 
-/* --- Faculty Section --- */
 .faculty-section {
     background-color: transparent;
 }
-/* NEW: Using card-grid for layout */
+
 .faculty-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 30px;
 }
-/* NEW: Faculty card styled like student card */
+
 .faculty-card {
     text-align: center;
     transition: all 0.3s ease;
@@ -235,9 +225,9 @@ p { color: #555555; }
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 15px;
-    border: 3px solid #ffffff; /* Changed from 4px to match */
+    border: 3px solid #ffffff; 
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    border-color: #2757E0; /* NEW: Added blue border */
+    border-color: #2757E0; 
 }
 .faculty-card h4 {
     margin-bottom: 5px;
@@ -250,21 +240,7 @@ p { color: #555555; }
     font-weight: 400;
     color: #555555;
 }
-/* NEW: Removed scaling and opacity */
-.past-teacher {
-    /* transform: scale(0.9); */
-    /* opacity: 0.7; */
-}
-.past-teacher img {
-    filter: grayscale(100%); /* Grayscale retained */
-    /* box-shadow: 0 2px 5px rgba(0,0,0,0.1); */
-}
-/* NEW: Removed scaling and z-index */
-.current-teacher {
-    /* transform: scale(1.15); */
-    /* opacity: 1; */
-    /* z-index: 10; */
-}
+
 .current-teacher img {
     border-color: #2757E0;
 }
@@ -276,7 +252,6 @@ p { color: #555555; }
     color: #222222;
 }
 
-/* --- Student & Team Grid --- */
 .student-section, .team-section {
     background-color: transparent;
 }
@@ -310,11 +285,9 @@ p { color: #555555; }
     margin: 0;
 }
 .team-card img {
-    border-color: #2757E0; /* Team card has blue border */
+    border-color: #2757E0;
 }
 
-/* --- Gallery Section --- */
-/* FIXED: Removed duplicate block */
 .gallery {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -361,9 +334,8 @@ p { color: #555555; }
     }
 }
   
-/* --- Footer (Header Style) --- */
 footer {
-    background: linear-gradient(135deg, #2757E0 0%, #1e41a3 100%);
+    background-color: #2A61FF;
     padding: 30px 40px;
     text-align: center;
     color: #ffffff;
@@ -383,7 +355,6 @@ footer p {
     font-size: 0.9rem;
 }
 
-/* --- Back to Top Button --- */
 .back-to-top {
     position: fixed;
     bottom: 20px;
@@ -404,7 +375,7 @@ footer p {
     transition: all 0.3s ease-in-out;
     z-index: 999;
 }
-/* FIXED: Syntax error '-' */
+
 .back-to-top.show {
     opacity: 1;
     visibility: visible;
